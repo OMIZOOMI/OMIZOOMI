@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Om Sawkare — Engineering with an eye for design.</title><desc id="desc">An editorial blue and white profile banner with a stylized orbital gradient.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FAFD"/><stop offset="1" stop-color="#E8EDFA"/></linearGradient>
+ <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75BFFF"/><stop offset=".43" stop-color="#2759F4"/><stop offset="1" stop-color="#7757F8"/></linearGradient>
+ <radialGradient id="shine"><stop stop-color="#fff" stop-opacity=".74"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <clipPath id="frame"><rect width="1200" height="420" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1200" height="420" fill="url(#bg)"/>
+<circle cx="1105" cy="338" r="290" fill="#BFCBFF" opacity=".42"/>
+<circle cx="1110" cy="338" r="236" fill="url(#orb)"/>
+<circle cx="1038" cy="244" r="220" fill="url(#shine)"/>
+<circle cx="1110" cy="338" r="265" stroke="#9BBAFF" stroke-opacity=".66" fill="none"/>
+<circle cx="1110" cy="338" r="310" stroke="#BDCAF1" stroke-opacity=".65" fill="none"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="56" y="60" font-size="14" font-weight="700" letter-spacing="3" fill="#264AC1">OM SAWKARE / SELECTED WORK</text>
+<path d="M56 81H782" stroke="#B9C5DF"/>
+<text x="54" y="181" font-size="76" font-weight="700" letter-spacing="-3" fill="#101524">Engineering with</text>
+<text x="54" y="265" font-size="76" font-weight="700" letter-spacing="-3" fill="#101524">an eye for <tspan fill="#2149C4">design.</tspan></text>
+<text x="58" y="314" font-size="21" fill="#495875">Software engineering · AI workflows · Computer vision</text>
+<text x="58" y="372" font-size="15" font-weight="700" letter-spacing="1.4" fill="#56647D">BUILD THOUGHTFULLY. VERIFY WITH EVIDENCE.</text>
+</g></g></svg>

@@ -1,116 +1,110 @@
-<!-- ================= HERO — the artwork you uploaded, used as the actual banner ================= -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1A0B2E,35:6B2D5C,70:E8397D,100:FF6B35&height=210&section=header&text=Om%20Sawkare&fontSize=50&fontColor=FFE8D6&desc=Backend%20Developer%20%7C%20AI%20Enthusiast%20%7C%20Cloud-Native%20Engineer&descSize=14&descAlignY=75&animation=fadeIn" width="100%"/>
-</p>
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=24&duration=2500&pause=1000&color=FF6B35&center=true&vCenter=true&width=700&lines=Software+Engineer;Backend+%26+Cloud+Architecture;Python+%7C+FastAPI+%7C+AWS;Building+Scalable+Systems" />
-</p>
+<!-- Profile: OMIZOOMI · Original artwork and project imagery hosted in this repository. -->
+![Om Sawkare — Engineering with an eye for design.](assets/hero.svg)
 
 <div align="center">
 
-### ✦ Developing Modern Cloud & AI-Powered Applications ✦
+[**Portfolio**](https://omsawkare-portfolio.vercel.app/) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/om-sawkare) &nbsp;·&nbsp; [**Email**](mailto:sawkare.om@gmail.com)
 
-<br/>
-
-[![Gmail](https://img.shields.io/badge/Gmail-E8397D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sawkare.om@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-FF6B35?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/om-sawkare)
-[![GitHub](https://img.shields.io/badge/GitHub-1A0B2E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/OMIZOOMI)
-
-<br/>
-
-![Profile Views](https://komarev.com/ghpvc/?username=OMIZOOMI&color=E8397D&style=flat-square&label=PROFILE+VIEWS)
+Final-year Computer Science student at VIT Bhopal, exploring the intersection of software engineering, AI and interactive design.
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1A0B2E,50:E8397D,100:FF6B35&height=3&width=1000" width="100%"/>
-
-## 🚀 About Me
-
-I am a final year Computer Science Engineering student at VIT Bhopal, passionate about building scalable backend architectures and intelligent edge computing systems. With a strong foundation in Object-Oriented Design (OOD) and relational databases, I enjoy tackling complex infrastructure problems and writing optimized, production ready code.
-
-My primary interests lie in Cloud Native Development, API Engineering, and Computer Vision, where I aim to create high performance, real world solutions. I have hands on experience working with Python, FastAPI, React, and PostgreSQL, and I actively explore AWS cloud deployments and TensorFlow optimization.
-
-I believe in continuous learning and hands-on project building whether it's designing secure middleware or tracking edge inference latency.
-
-I am actively open to internships, collaborations, and opportunities where I can contribute to mission-critical systems and further hone my skills. Let's connect and build something meaningful.
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1A0B2E,50:E8397D,100:FF6B35&height=3&width=1000" width="100%"/>
-
-## 🔨 Featured Projects
-
-| Project | Description | Tech Stack |
-|---------|-------------|------|
-| [**Cloud-Native Task API**](https://github.com/OMIZOOMI/cloud-native-task-api) | Scalable enterprise task-tracking backend with OOP design and JWT security | Python, FastAPI, PostgreSQL, AWS |
-| [**Hardware State AI Detector**](https://github.com/OMIZOOMI/hardware-state-edge-ai-detector) | End-to-end computer vision pipeline for real-time chassis indicator tracking | Python, YOLOv8, TensorFlow Lite |
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1A0B2E,50:E8397D,100:FF6B35&height=3&width=1000" width="100%"/>
-
-## 🚀 Skills
+## 01 · Featured work
 
 <table>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/python-colored.svg" width="40"/><br>Python</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/java-colored.svg" width="40"/><br>Java</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/cplusplus-colored.svg" width="40"/><br>C++</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/javascript-colored.svg" width="40"/><br>JavaScript</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/react-colored.svg" width="40"/><br>React.js</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/nodejs-colored.svg" width="40"/><br>Node.js</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/html5-colored.svg" width="40"/><br>HTML/CSS</td>
+<td width="43%" valign="top">
+
+<a href="https://omsawkare-portfolio.vercel.app/"><img src="assets/portfolio-preview.png" alt="Om Sawkare portfolio identity artwork" width="100%"/></a>
+
+</td>
+<td width="57%" valign="top">
+
+<img src="assets/portfolio.png" width="42" alt="Portfolio icon"/>
+
+### Interactive 3D Portfolio
+
+A personal website built around a 3D laptop and an interactive desktop. Explore projects through working apps, or switch to a simpler reading experience.
+
+**Next.js · TypeScript · Three.js · React Three Fiber**
+
+[Explore portfolio](https://omsawkare-portfolio.vercel.app/) · [Source](https://github.com/OMIZOOMI/my-portfolio-website)
+
+</td>
 </tr>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/postgresql-colored.svg" width="40"/><br>PostgreSQL</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/mysql-colored.svg" width="40"/><br>SQL</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/aws-colored-dark.svg" width="40"/><br>AWS</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/docker-colored.svg" width="40"/><br>Docker</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/git-colored.svg" width="40"/><br>Git</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/linux-colored.svg" width="40"/><br>Linux</td>
-<td align="center"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/tensorflow-colored.svg" width="40"/><br>TensorFlow</td>
+<td valign="top">
+
+<a href="https://veyra-4mu5.onrender.com/"><img src="assets/veyra-home.png" alt="Veyra homepage — Your website says it works. Prove it." width="100%"/></a>
+
+</td>
+<td valign="top">
+
+<img src="assets/veyra.png" width="42" alt="Veyra icon"/>
+
+### Veyra
+
+An evidence-first website QA tool. Find broken links and missing pages, understand what to fix in plain English, and scan again to verify the change.
+
+**Next.js · TypeScript · Deterministic HTTP/HTML checks**
+
+[Try Veyra](https://veyra-4mu5.onrender.com/) · [Source](https://github.com/OMIZOOMI/Veyra) · [Case study](https://omsawkare-portfolio.vercel.app/projects/veyra)
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+<a href="https://github.com/OMIZOOMI/brand-ai-readiness-audit"><img src="assets/adobe-report.webp" alt="Sample Brand AI Readiness Audit report using test data" width="100%"/></a>
+
+</td>
+<td valign="top">
+
+<img src="assets/adobe-brand-audit.png" width="42" alt="Brand audit project icon"/>
+
+### Adobe Hackathon · Brand AI Readiness Audit
+
+Team lead · Adobe University Hackathon 2026, Round 3 (top 45 among approximately 100,000 teams). Built a tool with a three-person team that examines how easily people and AI systems can find, understand, and trust a brand's website. Four independent analyses share one crawl and produce a prioritized report.
+
+**Python · Agent skill architecture · Evidence-backed reporting**
+
+[Source](https://github.com/OMIZOOMI/brand-ai-readiness-audit) · [Case study](https://omsawkare-portfolio.vercel.app/projects/adobe-brand-audit)
+
+</td>
 </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1A0B2E,50:E8397D,100:FF6B35&height=3&width=1000" width="100%"/>
+## 02 · More experiments
 
-## 📊 GitHub Stats
+| Project | What I explored |
+| :--- | :--- |
+| [White Box Detection](https://github.com/OMIZOOMI/edge-ai-white-box) | Computer vision with YOLOv8, OpenCV and LiteRT; testing against visually similar objects. |
+| [TigerGraph Fraud Investigation](https://github.com/OMIZOOMI/tigergraph-fraud-investigation) | Graph-based evidence and AI workflows for human review of transaction alerts. |
+| [Cloud-Native Task API](https://github.com/OMIZOOMI/cloud-native-task-api) | Backend architecture, data models and authentication with FastAPI and PostgreSQL. |
 
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=OMIZOOMI&hide_border=true&background=1A0B2E&border=E8397D&stroke=E8397D&ring=FF6B35&fire=FF6B35&currStreakLabel=FF6B35&sideLabels=FFE8D6&currStreakNum=FFE8D6&sideNums=FFE8D6&dates=b899b2" width="48%" />
-  &nbsp;
-</p>
+## 03 · My toolkit
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1A0B2E,50:E8397D,100:FF6B35&height=3&width=1000" width="100%"/>
+| Focus | Technologies |
+| :--- | :--- |
+| Software & backend | TypeScript, Python, Java, Node.js, FastAPI |
+| Interactive web | React, Next.js, Three.js, HTML/CSS |
+| AI & computer vision | YOLOv8, OpenCV, TensorFlow Lite, LangGraph |
+| Data & infrastructure | PostgreSQL, TigerGraph, Docker, AWS, Git |
 
-## 📈 Activity Graph
+## 04 · A little about me
 
-<div align="center">
+I enjoy building things that make complex information easier to understand — whether that's website evidence, relationships between data points, or what a camera sees.
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=OMIZOOMI&hide_border=true&bg_color=1A0B2E&color=FF6B35&line=E8397D&point=FFE8D6&area=true&area_color=E8397D" width="95%" alt="activity graph"/>
+I'm especially interested in the engineering behind polished interfaces: reliable systems, thoughtful interactions, clear explanations and making decisions based on evidence.
 
-</div>
+I'm open to internships, collaborations and conversations about software engineering, AI and product development.
 
-<!-- ░░░ CONTRIBUTION SNAKE (generated by .github/workflows/snake.yml) ░░░ -->
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/output/github-contribution-grid-snake.svg" />
-  <img alt="contribution snake animation" src="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/output/github-contribution-grid-snake.svg" width="95%" />
-</picture>
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1A0B2E,50:E8397D,100:FF6B35&height=3&width=1000" width="100%"/>
-
-## 🌐 Connect with Me
+---
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-FF6B35?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/om-sawkare)
-[![Gmail](https://img.shields.io/badge/Gmail-E8397D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sawkare.om@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-1A0B2E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/OMIZOOMI)
+**Always building, always learning.**
+
+[Explore my work](https://omsawkare-portfolio.vercel.app/) &nbsp;·&nbsp; [Let's connect](https://www.linkedin.com/in/om-sawkare)
 
 </div>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF6B35,35:E8397D,70:6B2D5C,100:1A0B2E&height=110&section=footer" width="100%"/>
-</p>
