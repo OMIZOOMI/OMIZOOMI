@@ -25,93 +25,65 @@ Final-year Computer Science student at VIT Bhopal, exploring the intersection of
 
 </details>
 
-## 01 · Featured work
+## Selected work
 
-<table>
-<tr>
-<td width="43%" valign="top">
-
-<a href="https://omsawkare-portfolio.vercel.app/"><img src="assets/portfolio-preview.png" alt="Om Sawkare portfolio identity artwork" width="100%"/></a>
-
-</td>
-<td width="57%" valign="top">
-
-<img src="assets/portfolio.png" width="42" alt="Portfolio icon"/>
+Three projects that best represent how I like to build: thoughtful interfaces, reliable systems and evidence you can actually understand.
 
 ### Interactive 3D Portfolio
 
+[![Personal portfolio identity artwork framed by a cozy autumn studio](assets/postcard-portfolio.webp)](https://omsawkare-portfolio.vercel.app/)
+
 A personal website built around a 3D laptop and an interactive desktop. Explore projects through working apps, or switch to a simpler reading experience.
 
-**Next.js · TypeScript · Three.js · React Three Fiber**
+*Next.js · TypeScript · Three.js · React Three Fiber*
 
-[Explore portfolio](https://omsawkare-portfolio.vercel.app/) · [Source](https://github.com/OMIZOOMI/my-portfolio-website)
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://veyra-4mu5.onrender.com/"><img src="assets/veyra-home.png" alt="Veyra homepage — Your website says it works. Prove it." width="100%"/></a>
-
-</td>
-<td valign="top">
-
-<img src="assets/veyra.png" width="42" alt="Veyra icon"/>
+[**Explore the portfolio →**](https://omsawkare-portfolio.vercel.app/) · [View source](https://github.com/OMIZOOMI/my-portfolio-website)
 
 ### Veyra
 
-An evidence-first website QA tool. Find broken links and missing pages, understand what to fix in plain English, and scan again to verify the change.
+[![Veyra's website investigation homepage framed by a quiet autumn pond](assets/postcard-veyra.webp)](https://veyra-4mu5.onrender.com/)
 
-**Next.js · TypeScript · Deterministic HTTP/HTML checks**
+An evidence-first website QA tool. Find broken links and missing pages, understand what to fix in plain English, and scan again to verify your changes.
 
-[Try Veyra](https://veyra-4mu5.onrender.com/) · [Source](https://github.com/OMIZOOMI/Veyra) · [Case study](https://omsawkare-portfolio.vercel.app/projects/veyra)
+*Next.js · TypeScript · Deterministic HTTP/HTML checks*
 
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/OMIZOOMI/brand-ai-readiness-audit"><img src="assets/adobe-report.webp" alt="Sample Brand AI Readiness Audit report using test data" width="100%"/></a>
-
-</td>
-<td valign="top">
-
-<img src="assets/adobe-brand-audit.png" width="42" alt="Brand audit project icon"/>
+[**Try Veyra →**](https://veyra-4mu5.onrender.com/) · [View source](https://github.com/OMIZOOMI/Veyra) · [Read case study](https://omsawkare-portfolio.vercel.app/projects/veyra)
 
 ### Adobe Hackathon · Brand AI Readiness Audit
 
-Team lead · Adobe University Hackathon 2026, Round 3 (top 45 among approximately 100,000 teams). Built a tool with a three-person team that examines how easily people and AI systems can find, understand, and trust a brand's website. Four independent analyses share one crawl and produce a prioritized report.
+[![Sample Brand AI Readiness Audit report with test data, framed by a lantern and maple leaves](assets/postcard-adobe.webp)](https://omsawkare-portfolio.vercel.app/projects/adobe-brand-audit)
 
-**Python · Agent skill architecture · Evidence-backed reporting**
+**Team lead · Adobe University Hackathon 2026, Round 3**
 
-[Source](https://github.com/OMIZOOMI/brand-ai-readiness-audit) · [Case study](https://omsawkare-portfolio.vercel.app/projects/adobe-brand-audit)
+Our three-person team reached the top 45 among approximately 100,000 teams. We built a tool that examines how easily people and AI systems can find, understand and trust a brand's website. Four independent analyses share one crawl and produce a prioritized report.
 
-</td>
-</tr>
-</table>
+*Python · Agent skill architecture · Evidence-backed reporting*
 
-## 02 · More experiments
+[**Read case study →**](https://omsawkare-portfolio.vercel.app/projects/adobe-brand-audit) · [View source](https://github.com/OMIZOOMI/brand-ai-readiness-audit)
 
-| Project | What I explored |
-| :--- | :--- |
-| [White Box Detection](https://github.com/OMIZOOMI/edge-ai-white-box) | Computer vision with YOLOv8, OpenCV and LiteRT; testing against visually similar objects. |
-| [TigerGraph Fraud Investigation](https://github.com/OMIZOOMI/tigergraph-fraud-investigation) | Graph-based evidence and AI workflows for human review of transaction alerts. |
-| [Cloud-Native Task API](https://github.com/OMIZOOMI/cloud-native-task-api) | Backend architecture, data models and authentication with FastAPI and PostgreSQL. |
+## More from the studio
 
-## 03 · My toolkit
+A few other experiments and things I've enjoyed learning along the way.
 
-| Focus | Technologies |
-| :--- | :--- |
-| Software & backend | TypeScript, Python, Java, Node.js, FastAPI |
-| Interactive web | React, Next.js, Three.js, HTML/CSS |
-| AI & computer vision | YOLOv8, OpenCV, TensorFlow Lite, LangGraph |
-| Data & infrastructure | PostgreSQL, TigerGraph, Docker, AWS, Git |
+- [**White Box Detection**](https://github.com/OMIZOOMI/edge-ai-white-box) — Computer vision with YOLOv8, OpenCV and LiteRT; distinguishing objects from visually similar lookalikes.
+- [**TigerGraph Fraud Investigation**](https://github.com/OMIZOOMI/tigergraph-fraud-investigation) — Graph-based evidence and AI workflows for human review of transaction alerts.
+- [**Cloud-Native Task API**](https://github.com/OMIZOOMI/cloud-native-task-api) — Backend architecture, data models and authentication with FastAPI and PostgreSQL.
 
-## 04 · A little about me
+## Tools I work with
 
-I enjoy building things that make complex information easier to understand — whether that's website evidence, relationships between data points, or what a camera sees.
+**Software & backend** — TypeScript, Python, Java, Node.js, FastAPI
 
-I'm especially interested in the engineering behind polished interfaces: reliable systems, thoughtful interactions, clear explanations and making decisions based on evidence.
+**Interactive web** — React, Next.js, Three.js, HTML/CSS
+
+**AI & computer vision** — YOLOv8, OpenCV, TensorFlow Lite, LangGraph
+
+**Data & infrastructure** — PostgreSQL, TigerGraph, Docker, AWS, Git
+
+## A little about me
+
+I enjoy making complex information easier to understand — whether that's website evidence, relationships between data points, or what a camera sees.
+
+I'm especially interested in the engineering behind polished interfaces: reliable systems, thoughtful interactions, clear explanations and decisions grounded in evidence.
 
 I'm open to internships, collaborations and conversations about software engineering, AI and product development.
 
@@ -119,8 +91,12 @@ I'm open to internships, collaborations and conversations about software enginee
 
 <div align="center">
 
-**Always building, always learning.**
+**Thanks for stopping by.**
+
+Always building, always learning.
 
 [Explore my work](https://omsawkare-portfolio.vercel.app/) &nbsp;·&nbsp; [Let's connect](https://www.linkedin.com/in/om-sawkare)
 
 </div>
+
+![A quiet lake reflecting the warm lights of the autumn studio](assets/autumn-lake-footer.webp)
