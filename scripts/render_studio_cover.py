@@ -1,200 +1,207 @@
-"""Generate the original studio cover and accessible stills (macOS, Pillow).
+"""Render a seamless autumn-night GitHub cover (macOS, Pillow).
 
 Run from any directory: python3 scripts/render_studio_cover.py
-The artwork uses project assets already stored in the profile repository.
+The original background artwork is in assets/autumn-studio-art.png.
+Only leaves and water move. Typography, stars and window lights stay steady.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 import math
+import random
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps, ImageFilter
 
-ROOT=Path(__file__).resolve().parent.parent / "assets"
-W,H=1280,490
-FONT=Path("/System/Library/Fonts")
-def font(size, weight="regular", mono=False):
-    if mono:
-        return ImageFont.truetype(str(FONT/"Menlo.ttc"),size,index=0)
-    return ImageFont.truetype(str(FONT/"HelveticaNeue.ttc"),size,index={"regular":0,"bold":1,"light":7,"medium":0}[weight])
-def txt(d,xy,label,size,fill,weight="regular",mono=False,anchor=None):
-    d.text(xy,label,font=font(size,weight,mono),fill=fill,anchor=anchor)
-def tracked(d,xy,label,size,fill,spacing=2,mono=False):
-    x,y=xy; f=font(size,"regular",mono)
-    for c in label:
-        d.text((x,y),c,font=f,fill=fill)
-        x+=d.textlength(c,font=f)+spacing
-def rounded_paste(dst,src,xy,r=10):
-    src=src.convert("RGBA"); mask=Image.new("L",src.size)
-    ImageDraw.Draw(mask).rounded_rectangle((0,0,src.width-1,src.height-1),r,fill=255)
-    dst.paste(src,xy,mask)
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+FONTS = Path("/System/Library/Fonts")
+ART = Image.open(ASSETS / "autumn-studio-art.png").convert("RGB")
+FRAMES = 112
+FRAME_MS = 80
+IVORY = (255, 245, 230)
+SUBTITLE = (244, 225, 211)
 
-# An original, almost monochromatic studio identity: soft graphite, warm silver and a restrained mint accent.
-# A fixed background means the content remains readable while only the project index moves.
-bg=Image.new("RGB",(W,H)); px=bg.load()
-for y in range(H):
-    for x in range(W):
-        # Two very broad pools of light across the graphite background.
-        a=math.exp(-(((x-1010)/650)**2+((y-30)/420)**2))*8.2
-        b=math.exp(-(((x-80)/700)**2+((y-460)/500)**2))*7.0
-        c=(1-y/H)*2.1
-        px[x,y]=(round(19+a+b+c),round(23+a*1.08+b*.81+c),round(24+a*.98+b*.61+c))
-bg=bg.convert("RGBA")
-d=ImageDraw.Draw(bg)
-# precise inset stroke and subtle editorial rules
-d.rounded_rectangle((1,1,W-2,H-2),radius=24,outline=(99,109,104,255),width=1)
-d.line((56,80,W-55,80),fill="#404b48",width=1)
-d.line((56,417,576,417),fill="#404b48",width=1)
-# Identity mark: simple editorial bracket and studio name
-d.rounded_rectangle((55,39,68,52),4,fill="#BFE6C8")
-tracked(d,(83,35),"OM / PERSONAL STUDIO",15,"#C5CECA",1.7,True)
-tracked(d,(642,35),"THE PROJECT INDEX",15,"#C5CECA",1.7,True)
-txt(d,(1224,45),"01 — 03",15,"#A8B6AF",mono=True,anchor="rm")
-# Large name, with native bold font kerning and natural tracking.
-txt(d,(53,102),"Om",114,"#F3F1EA","bold")
-txt(d,(51,213),"Sawkare.",105,"#F3F1EA","bold")
-# compact statement, not a copy of Veyra’s headline
-txt(d,(58,344),"I build software that makes",28,"#C9D2CB")
-txt(d,(58,377),"complex things feel simple.",28,"#C9D2CB")
-tracked(d,(56,441),"ENGINEERING   /   DESIGN   /   AI",14,"#A7B5AF",0.9,True)
-# stage stack, drawn as physical file edges with no fake buttons.
-for off,rectcolor,line in [(32,"#282F2E","#566760"),(16,"#303A36","#7D9285")]:
-    d.rounded_rectangle((642+off,115-off,1170+off,408-off),radius=19,fill=rectcolor,outline=line,width=1)
-    d.line((1114+off,121-off,1147+off,121-off),fill="#9AB0A2",width=1)
-# right footer rule
-d.line((643,437,1223,437),fill="#404b48",width=1)
 
-# Actual images from the existing profile. Keep project artwork authentic.
-def thumbnail(project):
-    size=(478,165)
-    if project==0:
-        # Custom icon-led illustration of the personal workspace. Not represented as an app screenshot.
-        im=Image.new("RGB",size,"#D9E0D6"); dr=ImageDraw.Draw(im)
-        # understated technical notebook art with a distinct slate backdrop
-        for xx in range(8,478,24):
-            dr.line((xx,0,xx,165),fill="#CFD8CE",width=1)
-        for yy in range(8,165,24):
-            dr.line((0,yy,478,yy),fill="#CFD8CE",width=1)
-        icon=Image.open(ROOT/"portfolio.png").convert("RGBA").resize((100,100),Image.Resampling.LANCZOS)
-        im=im.convert("RGBA")
-        rounded_paste(im,icon,(25,31),22)
-        dr=ImageDraw.Draw(im)
-        dr.text((148,28),"A SPACE TO",font=font(17,"bold",True),fill="#4B5D53")
-        dr.text((146,54),"Explore.",font=font(46,"bold"),fill="#1B2924")
-        dr.text((150,111),"3D workspace / web apps",font=font(20),fill="#4C6055")
-        return im
-    if project==1:
-        raw=Image.open(ROOT/"veyra-home.png").convert("RGB")
-        # Crop around the actual headline and preserve the original product colors.
-        raw=raw.crop((340,510,2620,1370))
-        return ImageOps.fit(raw,size,method=Image.Resampling.LANCZOS,centering=(.50,.38)).convert("RGBA")
-    raw=Image.open(ROOT/"adobe-report.webp").convert("RGB")
-    raw=raw.crop((25,115,1175,520))
-    return ImageOps.fit(raw,size,method=Image.Resampling.LANCZOS,centering=(.5,.5)).convert("RGBA")
+def font(size, display=False):
+    # A natural editorial serif and a neutral, legible sans — never a tech mono font.
+    file = "NewYork.ttf" if display else "HelveticaNeue.ttc"
+    return ImageFont.truetype(str(FONTS / file), size, index=0)
 
-items=[
- ("01 / INTERACTIVE WEB","Interactive 3D Portfolio","A personal website built to explore.","portfolio.png","#9CBDA4"),
- ("02 / SOFTWARE QA","Veyra","Evidence-first website investigations.","veyra.png","#A5B6D5"),
- ("03 / APPLIED AI","Adobe Hackathon","Four analyses. One evidence-backed report.","adobe-brand-audit.png","#D8BFA3"),
-]
-def make_card(i):
-    tag,title,subtitle,icon_name,accent=items[i]
-    w,h=528,298
-    im=Image.new("RGBA",(w,h),(0,0,0,0))
-    dr=ImageDraw.Draw(im)
-    dr.rounded_rectangle((0,0,w-1,h-1),radius=19,fill="#F3F2EC",outline="#D9DDD5",width=1)
-    dr.rounded_rectangle((11,11,w-12,h-12),radius=13,outline="#E0E2D9",width=1)
-    # graphically separated header
-    dr.rounded_rectangle((24,20,35,31),3,fill=accent)
-    tracked(dr,(44,17),tag,14,"#51615A",0.4,True)
-    icon=Image.open(ROOT/icon_name).convert("RGBA").resize((29,29),Image.Resampling.LANCZOS)
-    rounded_paste(im,icon,(472,13),7)
-    rounded_paste(im,thumbnail(i),(25,51),10)
-    dr=ImageDraw.Draw(im)
-    txt(dr,(25,222),title,31,"#15221D","bold")
-    txt(dr,(26,261),subtitle,19,"#52615A")
-    return im
-cards=[make_card(i) for i in range(3)]
-# soft, restrained depth behind the card stack, fixed for GIF compression.
-shadow=Image.new("RGBA",(W,H)); ImageDraw.Draw(shadow).rounded_rectangle((648,129,1172,415),22,fill=(0,0,0,115))
-shadow=shadow.filter(ImageFilter.GaussianBlur(19))
-bg=Image.alpha_composite(bg,shadow)
-def place(im,card,x,y,scale,opacity):
-    if opacity<=0:return
-    if scale!=1:card=card.resize((round(card.width*scale),round(card.height*scale)),Image.Resampling.LANCZOS)
-    if opacity<1:
-        card=card.copy();card.putalpha(card.getchannel("A").point(lambda a:round(a*opacity)))
-    im.alpha_composite(card,(round(x),round(y)))
-def frame(i,t=0):
-    # The index glides between folios, resting longer than it moves.
-    j=(i+1)%3
-    e=t*t*(3-2*t)
-    scene=bg.copy()
-    if t==0:
-        place(scene,cards[i],642,115,1,1)
-    elif t==1:
-        place(scene,cards[j],642,115,1,1)
-    else:
-        # A single clipped, opaque mask, so text never double-exposes.
-        # A horizontal push move resembles a smooth physical slide beneath glass.
-        w,h=528,298
-        slide=Image.new("RGBA",(w,h),"#29352F")
-        gap=9
-        left=-round((w+gap)*e)
-        slide.alpha_composite(cards[i],(left,0))
-        slide.alpha_composite(cards[j],(left+w+gap,0))
-        rounded_paste(scene,slide,(642,115),19)
-    dr=ImageDraw.Draw(scene)
-    active=i if t<.5 else j
-    # Dashes are position indicators, not controls; actual project navigation is below the cover.
-    for k in range(3):
-        x=644+k*37
-        dr.rounded_rectangle((x,457,x+26,461),2,fill="#45524C")
-    # The current segment is kept readable throughout.
-    x=644+37*active
-    dr.rounded_rectangle((x,456,x+26,462),3,fill="#BFE6C8")
-    txt(dr,(1223,459),"SELECTED WORK / "+str(active+1).zfill(2),14,"#AFBCB3",mono=True,anchor="rm")
-    return scene.convert("RGB")
-still=frame(0)
-still.save(ROOT/"studio-cover.png",optimize=True)
-# One gentle sequence and return to the first card; no continuously running animation.
-# 25 frames per second during transitions, long holds encoded as single GIF frames.
-frames=[];duration=[]
-for i in range(3):
-    frames.append(frame(i));duration.append(1450)
-    for step in range(1,16):
-        frames.append(frame(i,step/16));duration.append(40)
-frames.append(frame(0));duration.append(1450)
-# Use a consistent palette derived from all three full cards, so no color jumping.
-palette_sample=Image.new("RGB",(W,H*3))
-for i in range(3):palette_sample.paste(frame(i),(0,H*i))
-palette=palette_sample.quantize(colors=256,method=Image.Quantize.MEDIANCUT)
-gifs=[f.quantize(palette=palette,dither=Image.Dither.FLOYDSTEINBERG) for f in frames]
-gifs[0].save(ROOT/"studio-cover.gif",save_all=True,append_images=gifs[1:],duration=duration,optimize=True,disposal=1)
-print("Generated",len(gifs),"frames",sum(duration),"milliseconds")
 
-# Phone-first still. It retains the same identity and makes project details readable
-# without requiring users to pinch-zoom a panoramic banner.
-MW,MH=680,705
-mobile=Image.new("RGBA",(MW,MH),"#1B211F")
-md=ImageDraw.Draw(mobile)
-md.rounded_rectangle((1,1,MW-2,MH-2),25,outline="#64716A",width=1)
-md.rounded_rectangle((34,35,47,48),4,fill="#BFE6C8")
-tracked(md,(61,31),"OM / PERSONAL STUDIO",16,"#C5CECA",1.4,True)
-md.line((34,68,MW-34,68),fill="#404b48",width=1)
-txt(md,(33,99),"Om Sawkare.",83,"#F3F1EA","bold")
-txt(md,(37,199),"I build software that makes",31,"#C9D2CB")
-txt(md,(37,238),"complex things feel simple.",31,"#C9D2CB")
-tracked(md,(36,298),"ENGINEERING  /  DESIGN  /  AI",15,"#A7B5AF",0.7,True)
-md.line((34,335,MW-34,335),fill="#404b48",width=1)
-tracked(md,(35,354),"THE PROJECT INDEX",15,"#C5CECA",1.5,True)
-# Each project is visible, rather than animating tiny screenshots on a phone.
-for i,(_,title,_,icon_name,accent) in enumerate(items):
-    y=395+i*91
-    md.rounded_rectangle((34,y,646,y+76),15,fill="#F3F2EC",outline="#D9DDD5",width=1)
-    icon=Image.open(ROOT/icon_name).convert("RGBA").resize((52,52),Image.Resampling.LANCZOS)
-    rounded_paste(mobile,icon,(48,y+12),11)
-    md=ImageDraw.Draw(mobile)
-    txt(md,(116,y+15),title,28,"#15221D","bold")
-    # Short labels fit even scaled down at 390px.
-    short=["Interactive web","Website quality","Applied AI"][i]
-    txt(md,(118,y+46),short,19,"#52615A")
-    txt(md,(621,y+39),str(i+1).zfill(2),17,"#52615A",mono=True,anchor="rm")
-mobile.convert("RGB").save(ROOT/"studio-cover-mobile.png",optimize=True)
+def add_type(image, mobile=False):
+    image = image.convert("RGBA")
+    text_layer = Image.new("RGBA", image.size)
+    draw = ImageDraw.Draw(text_layer)
+    x = 40 if mobile else 57
+    draw.text((x, 44 if mobile else 107), "Om Sawkare", font=font(74 if mobile else 82, True), fill=IVORY)
+    size = 28 if mobile else 31
+    top = 140 if mobile else 220
+    draw.text((x + 3, top), "I build software that makes", font=font(size), fill=SUBTITLE)
+    draw.text((x + 3, top + 37 if mobile else top + 41), "complex things feel simple.", font=font(size), fill=SUBTITLE)
+    shadow = Image.new("RGBA", image.size, (14, 10, 27, 255))
+    shadow.putalpha(text_layer.getchannel("A").filter(ImageFilter.GaussianBlur(3 if mobile else 5)).point(lambda v: int(v * .42)))
+    return Image.alpha_composite(Image.alpha_composite(image, shadow), text_layer).convert("RGB")
+
+
+def desktop_base():
+    w, h = 1280, 426
+    image = ART.resize((w, h), Image.Resampling.LANCZOS)
+    # Preserve the painted sky; apply only a subtle atmospheric scrim under the type.
+    veil = Image.new("RGBA", (w, h))
+    mask = Image.new("L", (w, 1))
+    for x in range(w):
+        mask.putpixel((x, 0), round(43 * max(0, 1 - x / 670) ** 1.35))
+    veil.paste((15, 12, 29, 255), (0, 0, w, h))
+    veil.putalpha(mask.resize((w, h), Image.Resampling.NEAREST))
+    image = Image.alpha_composite(image.convert("RGBA"), veil).convert("RGB")
+    return add_type(image)
+
+
+def mobile_base():
+    w, h = 680, 575
+    # Recompose the scenery instead of squeezing the wide banner into phone width.
+    sky = ImageOps.fit(ART.crop((0, 0, 930, 360)), (w, 265), method=Image.Resampling.LANCZOS, centering=(0.15, 0))
+    image = Image.new("RGB", (w, h), (38, 28, 60))
+    image.paste(sky, (0, 0))
+    scene = ImageOps.fit(ART.crop((905, 0, ART.width, ART.height)), (w, 405), method=Image.Resampling.LANCZOS, centering=(0.55, 0.5))
+    fade = Image.new("L", (w, scene.height), 255)
+    d = ImageDraw.Draw(fade)
+    for y in range(100):
+        t = y / 100
+        d.line((0, y, w, y), fill=round(255 * t * t * (3 - 2 * t)))
+    image.paste(scene, (0, 170), fade)
+    # Slight darkening of the top keeps the natural lettering readable.
+    veil = Image.new("RGBA", (w, h), (12, 11, 25, 0))
+    grad = Image.new("L", (1, h))
+    for y in range(h):
+        grad.putpixel((0, y), round(45 * max(0, 1 - y / 265)))
+    veil.putalpha(grad.resize((w, h), Image.Resampling.NEAREST))
+    image = Image.alpha_composite(image.convert("RGBA"), veil).convert("RGB")
+    return add_type(image, mobile=True)
+
+
+def palette_index(palette, color):
+    return min(range(255), key=lambda i: sum((palette[i * 3 + j] - color[j]) ** 2 for j in range(3)))
+
+
+def leaves_for(w, h, mobile):
+    rng = random.Random(28 if mobile else 16)
+    # Each leaf follows a periodic path, wrapping only outside its visible region.
+    count = 11 if mobile else 15
+    leaves = []
+    for i in range(count):
+        leaves.append({
+            "x": rng.uniform(w * (.20 if mobile else .58), w * 1.08),
+            "phase": (i / count + rng.uniform(0, .06)) % 1,
+            "drift": rng.uniform(55, 130) if mobile else rng.uniform(85, 220),
+            "wave": rng.uniform(9, 24),
+            "size": rng.choice([1, 1, 2, 2]),
+            "shade": rng.randrange(3),
+            "turn": rng.uniform(-math.pi, math.pi),
+            "y0": 252 if mobile else -18,
+        })
+    return leaves
+
+
+LEAF_MASK = (
+    "   X   ",
+    " X XXX ",
+    "  XXX X",
+    "XXXXXX ",
+    " XXXXX ",
+    "   XX  ",
+    "    X  ",
+)
+
+def draw_leaf(frame, x, y, scale, turn, color, highlight, start):
+    if x < -18 or x > frame.width + 18 or y < start - 12 or y > frame.height + 12:
+        return
+    # Rotate the simple pixel-cluster on the pixel grid rather than blurring it.
+    shape = Image.new("L", (7, 7))
+    pixels = shape.load()
+    for j, line in enumerate(LEAF_MASK):
+        for i, bit in enumerate(line):
+            if bit == "X":
+                pixels[i, j] = 255
+    shape = shape.resize((7 * scale, 7 * scale), Image.Resampling.NEAREST)
+    shape = shape.rotate(turn, resample=Image.Resampling.NEAREST, expand=True)
+    leaf_x, leaf_y = round(x - shape.width / 2), round(y - shape.height / 2)
+    # Mobile leaves enter behind the canopy; nothing crosses the heading.
+    if leaf_y < start:
+        crop = start - leaf_y
+        if crop >= shape.height:
+            return
+        shape = shape.crop((0, crop, shape.width, shape.height))
+        leaf_y = start
+    frame.paste(color, (leaf_x, leaf_y, leaf_x + shape.width, leaf_y + shape.height), shape)
+    if scale == 2:
+        # A tiny fixed highlight follows the leaf rather than flashing.
+        cx, cy = round(x), round(y)
+        if 0 <= cx < frame.width and start <= cy < frame.height:
+            frame.putpixel((cx, cy), highlight)
+
+
+def water_strips(mobile):
+    if mobile:
+        return [(46, 528, 265, 2), (88, 546, 320, 2), (4, 564, 235, 2)]
+    return [(70, 344, 370, 2), (203, 357, 525, 2), (397, 372, 789, 2),
+            (115, 391, 657, 2), (665, 385, 875, 2), (230, 411, 790, 2)]
+
+
+def render(base, stem, mobile=False):
+    base.save(ASSETS / (stem + ".png"), optimize=True)
+    # A common palette keeps static details stable from frame to frame.
+    indexed = base.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
+    palette = indexed.getpalette()
+    # Reserve one palette entry for GIF transparency, keeping the base opaque.
+    palette = (palette + [0] * 768)[:765] + [1, 2, 3]
+    indexed.putpalette(palette)
+    colors = [(200, 83, 41), (239, 145, 57), (168, 60, 43)]
+    palette_colors = [(palette_index(palette, color), palette_index(palette, (255, 171, 82))) for color in colors]
+    w, h = indexed.size
+    leaves = leaves_for(w, h, mobile)
+    frames = []
+    for n in range(FRAMES):
+        t = n / FRAMES
+        angle = math.tau * t
+        frame = indexed.copy()
+        for i, (x0, y, x1, thickness) in enumerate(water_strips(mobile)):
+            dx = round(2 * math.sin(angle * 2 + i * 0.68))
+            if not dx:
+                continue
+            strip = indexed.crop((x0 + 4, y, x1 - 4, y + thickness))
+            frame.paste(strip, (x0 + 4 + dx, y))
+        for leaf in leaves:
+            u = (t + leaf["phase"]) % 1
+            # Slow fall with a smooth serpentine course; the wrap is off-screen.
+            y0 = leaf["y0"]
+            y = y0 - 16 + (h - y0 + 34) * u
+            x = leaf["x"] - leaf["drift"] * u + leaf["wave"] * math.sin(math.tau * u * 1.8 + leaf["turn"])
+            turn = 45 * math.sin(math.tau * u * 2 + leaf["turn"]) + 12
+            color, highlight = palette_colors[leaf["shade"]]
+            draw_leaf(frame, x, y, leaf["size"], turn, color, highlight, y0 if mobile else 0)
+        frames.append(frame)
+    # Encode only changed pixels after the first frame. Static stars, type and
+    # scenery use the same palette throughout, with no repeated full-screen frames.
+    deltas = [frames[0]]
+    prev = Image.frombytes("L", indexed.size, frames[0].tobytes())
+    for current in frames[1:]:
+        indices = Image.frombytes("L", indexed.size, current.tobytes())
+        mask = ImageChops.difference(indices, prev).point(lambda value: 255 if value else 0)
+        delta = Image.new("P", indexed.size, 255)
+        delta.putpalette(palette)
+        delta.paste(current, (0, 0), mask)
+        deltas.append(delta)
+        prev = indices
+    # Loop forever, with no duplicated endpoint and no brightness pulses.
+    output = ASSETS / (stem + ".gif")
+    deltas[0].save(output, save_all=True, append_images=deltas[1:],
+                   transparency=255, duration=FRAME_MS, loop=0, disposal=1, optimize=False)
+    # Decode the actual output and verify every frame matches the intended image.
+    gif = Image.open(output)
+    assert gif.n_frames == len(frames), (gif.n_frames, len(frames))
+    for n, intended in enumerate(frames):
+        gif.seek(n)
+        assert ImageChops.difference(gif.convert("RGB"), intended.convert("RGB")).getbbox() is None, ("delta mismatch", n)
+    print(f"{stem}: {FRAMES} frames, {FRAMES * FRAME_MS / 1000:.2f}s loop, {w}x{h}")
+
+
+if __name__ == "__main__":
+    render(desktop_base(), "autumn-studio-cover")
+    render(mobile_base(), "autumn-studio-cover-mobile", mobile=True)

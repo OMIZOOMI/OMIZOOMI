@@ -1,8 +1,9 @@
 <!-- Profile: OMIZOOMI · Original artwork and project imagery hosted in this repository. -->
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/studio-cover-mobile.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/studio-cover.png">
-  <img src="assets/studio-cover.gif" alt="Om Sawkare — I build software that makes complex things feel simple. Animated project index: Interactive 3D Portfolio, Veyra and Adobe Hackathon." width="100%">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/autumn-studio-cover-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/autumn-studio-cover.png">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/autumn-studio-cover-mobile.gif">
+  <img src="assets/autumn-studio-cover.gif" alt="Om Sawkare — I build software that makes complex things feel simple. A cozy pixel-art autumn studio under a crescent moon, with gently drifting leaves and a quiet pond." width="100%">
 </picture>
 
 <div align="center">
