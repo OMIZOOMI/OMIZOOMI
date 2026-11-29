@@ -46,7 +46,7 @@ def paste_rounded(canvas, image, xy, radius=10):
     canvas.paste(image.convert("RGB"), xy, mask)
 
 
-def project(name, crop, icon_file, preview_file, preview_crop=None):
+def project(name, crop, preview_file, preview_crop=None):
     # Each scene is a tiny different "view" into the same illustrated world.
     # The surrounding dark ink makes the real preview less jarring in GitHub dark mode.
     canvas = Image.new("RGB", (W, H), INK)
@@ -77,19 +77,14 @@ def project(name, crop, icon_file, preview_file, preview_crop=None):
     paste_rounded(canvas, preview,
       (frame_x+13+(inner_w-preview.width)//2,frame_y+13+(inner_h-preview.height)//2), 10)
 
-    icon = Image.open(ROOT / icon_file).convert("RGBA").resize((108,108),Image.Resampling.LANCZOS)
-    # Small translucent shelf around the native project icon, not a clickable facade.
-    ix, iy=41, H-137
-    glass_frame(canvas,(ix-7,iy-7,122,122),radius=27)
-    canvas.paste(icon,(ix,iy),icon.getchannel("A"))
     out=canvas.convert("RGBA")
     out.putalpha(rounded_mask(out.size,19))
     out.save(ROOT / (name + ".webp"), quality=92, method=6)
 
 
-project("postcard-portfolio", (1110, 195, 1820, 655), "portfolio.png", "portfolio-preview.png", (0, 0, 1200, 630))
-project("postcard-veyra", (650, 420, 1450, 724), "veyra.png", "veyra-home.png", (260, 390, 2660, 1510))
-project("postcard-adobe", (1640, 115, 2172, 655), "adobe-brand-audit.png", "adobe-report.webp", (30, 85, 1170, 545))
+project("postcard-portfolio", (1110, 195, 1820, 655), "portfolio-preview.png", (0, 0, 1200, 630))
+project("postcard-veyra", (650, 420, 1450, 724), "veyra-home.png", (260, 390, 2660, 1510))
+project("postcard-adobe", (1640, 115, 2172, 655), "adobe-report.webp", (30, 85, 1170, 545))
 
 # A narrow, unobtrusive visual bookend showing the warm reflection on the pond.
 footer = ImageOps.fit(ART.crop((0, 465, 2172, 724)), (W, 130), Image.Resampling.LANCZOS, centering=(.5,.67))

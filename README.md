@@ -12,7 +12,7 @@
 
 Final-year Computer Science student at VIT Bhopal, exploring the intersection of software engineering, AI and interactive design.
 
-[LinkedIn](https://www.linkedin.com/in/om-sawkare) &nbsp;·&nbsp; [Email](mailto:sawkare.om@gmail.com)
+<a href="https://www.linkedin.com/in/om-sawkare"><img src="assets/social/linkedin.svg" alt="LinkedIn" width="44" height="44"></a> &nbsp; <a href="mailto:sawkare.om@gmail.com"><img src="assets/social/gmail.svg" alt="Email me on Gmail" width="44" height="44"></a>
 
 </div>
 
@@ -95,7 +95,7 @@ I'm open to internships, collaborations and conversations about software enginee
 
 Always building, always learning.
 
-[Explore my work](https://omsawkare-portfolio.vercel.app/) &nbsp;·&nbsp; [Let's connect](https://www.linkedin.com/in/om-sawkare)
+<a href="https://www.linkedin.com/in/om-sawkare"><img src="assets/social/linkedin.svg" alt="LinkedIn" width="44" height="44"></a> &nbsp; <a href="mailto:sawkare.om@gmail.com"><img src="assets/social/gmail.svg" alt="Email me on Gmail" width="44" height="44"></a>
 
 </div>
 
