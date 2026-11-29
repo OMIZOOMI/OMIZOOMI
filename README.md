@@ -1,13 +1,28 @@
 <!-- Profile: OMIZOOMI · Original artwork and project imagery hosted in this repository. -->
-![Om Sawkare — Engineering with an eye for design.](assets/hero.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/studio-cover-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/OMIZOOMI/OMIZOOMI/main/assets/studio-cover.png">
+  <img src="assets/studio-cover.gif" alt="Om Sawkare — I build software that makes complex things feel simple. Animated project index: Interactive 3D Portfolio, Veyra and Adobe Hackathon." width="100%">
+</picture>
 
 <div align="center">
 
-[**Portfolio**](https://omsawkare-portfolio.vercel.app/) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/om-sawkare) &nbsp;·&nbsp; [**Email**](mailto:sawkare.om@gmail.com)
+[**Enter my interactive studio ↗**](https://omsawkare-portfolio.vercel.app/) &nbsp;·&nbsp; [**Try Veyra ↗**](https://veyra-4mu5.onrender.com/) &nbsp;·&nbsp; [**Adobe case study ↗**](https://omsawkare-portfolio.vercel.app/projects/adobe-brand-audit)
 
 Final-year Computer Science student at VIT Bhopal, exploring the intersection of software engineering, AI and interactive design.
 
+[LinkedIn](https://www.linkedin.com/in/om-sawkare) &nbsp;·&nbsp; [Email](mailto:sawkare.om@gmail.com)
+
 </div>
+
+<details>
+<summary><strong>Open the studio notebook</strong> — three decisions behind my work</summary>
+
+- **Portfolio · Design for different ways to explore.** The 3D laptop, full-page desktop and reading view give visitors different ways to browse the same work.
+- **Veyra · Evidence before conclusions.** Connect a finding to what was actually observed, and let users check their fix with a repeat scan.
+- **Adobe · Collect once, analyze from four angles.** Independent analyses share one site snapshot so their findings can be combined into a single report.
+
+</details>
 
 ## 01 · Featured work
 
